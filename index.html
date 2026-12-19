@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#100f1b">
+  <title>裂隙猎人 · 暮光远征 · 三职业横屏版 v0.4.2</title>
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<div id="screenfit"><div id="playfield">
+<main id="shell">
+  <header>
+    <div class="brand"><canvas width="24" height="24" id="mark"></canvas><h1>裂隙猎人</h1><i></i><span>训练场</span></div>
+    <nav>
+      <button data-act="help" title="按键与出招表 (V)"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM6 9h1m4 0h1m4 0h1M6 12h1m4 0h1m4 0h1M8 15h8"/></svg>出招表<kbd>V</kbd></button>
+      <button data-act="tune" title="手感与音量调节 (T)"><svg viewBox="0 0 24 24"><path d="M3 5h9m5 0h4M3 12h4m5 0h9M3 19h10m5 0h3M12 3h5v4h-5zM7 10h5v4H7zM13 17h5v4h-5z"/></svg>调节<kbd>T</kbd></button>
+      <button data-act="reset" title="重置训练场 (R)"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6"/></svg>重置<kbd>R</kbd></button>
+      <b></b>
+      <button data-act="music" title="关闭配乐 (B)" aria-label="背景音乐" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"/><path fill="currentColor" d="M9 16q-7-1-6 3t6-2zM20 14q-7-1-6 3t6-2z"/><path class="off" stroke-width="2.5" d="M3 3l18 18"/></svg></button>
+      <button data-act="sound" title="全部静音 (M)" aria-label="全部静音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 9q3 3 0 6m3-9q5 6 0 12"/><path class="off" d="M16 9l6 6m0-6-6 6"/></svg></button>
+      <button data-act="pause" title="暂停或继续 (Esc)" aria-label="暂停或继续"><svg viewBox="0 0 24 24"><path class="on" stroke-width="4" d="M7 6v12M17 6v12"/><path class="off" d="M7 4v16l13-8z"/></svg></button>
+      <button data-act="full" title="全屏 (Z)" aria-label="全屏"><svg viewBox="0 0 24 24"><path class="on" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><path class="off" d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></svg></button>
+    </nav>
+  </header>
+  <section id="stage" aria-label="游戏画面">
+    <div id="game"></div>
+    <div id="gameHud"></div><div id="panels" hidden></div>
+    <i class="trim tl"></i><i class="trim tr"></i><i class="trim bl"></i><i class="trim br"></i>
+    <div id="veil" hidden>
+      <article id="pausePane" hidden>
+        <h2>游戏暂停</h2>
+        <p id="record"></p>
+        <button class="resume" data-act="pause">继续游戏 <kbd>Esc</kbd></button>
+        <button data-act="help">查看出招表 <kbd>V</kbd></button>
+        <button data-act="back" id="back">返回营地</button>
+      </article>
+      <article id="tune" hidden>
+        <div class="heading"><h2>手感与声音</h2><button data-act="tune">返回 <kbd>T</kbd></button></div>
+        <div id="sliders">
+          <label>轻击顿帧<input type="range" min="0" max="8" step="1" id="light"><output></output></label>
+          <label>重击顿帧<input type="range" min="0" max="14" step="1" id="heavy"><output></output></label>
+          <label>震屏强度<input type="range" min="0" max="160" step="10" id="shake"><output></output></label>
+          <label>输入缓冲<input type="range" min="1" max="15" step="1" id="buffer"><output></output></label>
+          <label class="mixRow">游戏音效<input type="range" min="0" max="100" step="1" id="sfx"><output></output></label>
+          <label class="mixRow">背景音乐<input type="range" min="0" max="100" step="1" id="bgm"><output></output></label>
+        </div>
+        <div class="assists" id="assistSettings"></div>
+        <div id="switches">
+          <button data-act="F1">判定框 <kbd>F1</kbd></button><button data-act="F2">无敌 <kbd>F2</kbd></button>
+          <button data-act="F3">无限技能 <kbd>F3</kbd></button><button data-act="F4">满怒 <kbd>F4</kbd></button>
+          <button data-act="F5">慢放 <kbd>F5</kbd></button>
+        </div>
+        <div class="tuneFoot"><small>B 开关配乐　M 全部静音　Z 切换全屏</small>
+          <div class="touchSound"><button data-act="music">关闭配乐</button><button data-act="sound">全部静音</button></div><button data-act="defaults">恢复默认</button></div>
+      </article>
+      <article id="help" hidden>
+        <div class="heading"><h2>剑士出招表</h2><button data-act="help">返回 <kbd>V</kbd></button></div>
+        <div class="columns">
+          <div>
+            <h3>基础动作</h3>
+            <p><kbd>WASD</kbd> / 方向键　上下换线</p>
+            <p><kbd>← ←</kbd> / <kbd>→ →</kbd> 奔跑　接 J 冲斩</p>
+            <p><kbd>J</kbd> 四段连斩　可按住</p>
+            <p><kbd>↑ J</kbd> 上挑　命中接 K 追击</p>
+            <p><kbd>K</kbd> 跳跃　倒地时受身</p>
+            <p><kbd>J J</kbd> 空中连斩　<kbd>↓ J</kbd> 下劈</p>
+            <p><kbd>L</kbd> 后跳　取消后摇，短暂无敌</p>
+          </div>
+          <div>
+            <h3>剑术与觉醒</h3>
+            <p><kbd>U</kbd> 上挑斩　挑飞后可接 K</p>
+            <p><kbd>I</kbd> 裂地斩　沿地面发出冲击波</p>
+            <p><kbd>O</kbd> 旋风斩　吸附并连续攻击</p>
+            <p><kbd>H</kbd> 冲刺斩　向前贯穿</p>
+            <p><kbd>空格</kbd> 千刃斩　消耗满怒气</p>
+            <p><kbd>↓ → J</kbd> 冲刺斩　<kbd>→ ↓ ↘ J</kbd> 上挑斩</p>
+            <p class="dim">搓招冷却缩短 20%，向左时镜像输入。</p>
+          </div>
+          <div>
+            <h3>训练设置</h3>
+            <p><kbd>1</kbd> 战士　<kbd>2</kbd> 弓手　<kbd>3</kbd> 重斧手</p>
+            <p><kbd>0</kbd> 清场　<kbd>R</kbd> 重置并回到起点</p>
+            <p><kbd>F1</kbd> 判定框与帧数</p>
+            <p><kbd>F2</kbd> 无敌</p>
+            <p><kbd>F3</kbd> 无冷却、无消耗</p>
+            <p><kbd>F4</kbd> 充满怒气</p>
+            <p><kbd>F5</kbd> 四分之一速度</p>
+          </div>
+          <div id="expeditionGuide">
+            <h3>探索与回营</h3>
+            <p><kbd>F</kbd> 互动、进门、换装</p>
+            <p><kbd>G</kbd> 收入背包　<kbd>R</kbd> 喝药</p>
+            <p><kbd>Tab</kbd> 背包或仓库</p>
+            <p><kbd>Q</kbd> 地图　清场后选邻室</p>
+            <p><kbd>1–4</kbd> 选奖励　<kbd>Enter</kbd> 继续</p>
+            <p><kbd>Esc</kbd> 暂停、撤离或返回</p>
+            <p><kbd>Z</kbd> 全屏　<kbd>B</kbd> 配乐</p>
+          </div>
+        </div>
+        <section class="route"><strong>浮空追击</strong>J × 4　›　U　›　K　›　J × 2　›　↓ J　›　O　›　空格</section>
+        <small>第四刀命中就接 U，上挑命中接 K，下劈弹地后接 O。怒气满时可在旋风斩期间按空格收尾。</small>
+      </article>
+    </div>
+  </section>
+  <footer id="practiceBar" hidden>
+    <div class="keys">
+      <span><kbd>WASD</kbd> 移动</span><span><kbd>J</kbd> 连斩</span><span><kbd>K</kbd> 跳跃</span><span><kbd>L</kbd> 闪避</span><span><kbd>空格</kbd> 觉醒</span>
+    </div>
+    <div class="summon">
+      <button data-act="1" title="召唤哥布林战士"><kbd>1</kbd><canvas width="24" height="24"></canvas>战士</button>
+      <button data-act="2" title="召唤骷髅弓手"><kbd>2</kbd><canvas width="24" height="24"></canvas>弓手</button>
+      <button data-act="3" title="召唤哥布林重斧手"><kbd>3</kbd><canvas width="24" height="24"></canvas>重斧手</button>
+      <button data-act="0" title="清除所有敌人，保留木桩"><kbd>0</kbd>清场</button>
+      <button data-act="back">回营</button>
+    </div>
+  </footer>
+  <footer id="journeyBar"></footer>
+</main>
+<div id="rotationNote" role="status" hidden></div>
+</div></div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

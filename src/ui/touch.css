@@ -1,0 +1,319 @@
+#touchpad {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  --unit: clamp(39px, min(13.3cqh, 6.4cqw), 70px);
+  --gutter: clamp(9px, 2.65cqh, 28px);
+  --edge: clamp(12px, 2.6cqw, 44px);
+  font-size: clamp(11px, min(3.2cqh, 1.9cqw), 17px);
+}
+#touchpad button,
+#touchpad .touch-stick {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#touchpad button {
+  color: #ffe9cf;
+  padding: 0;
+  background: #201629bb;
+  font: inherit;
+  letter-spacing: 0;
+  text-shadow: 0 1px 2px #0b0715;
+  box-shadow:
+    inset 0 0 0.45em #0e0c20a8,
+    0 2px 2px #10091877;
+  border: 1px solid #ebbf8ba6;
+  border-radius: 50%;
+  font-weight: 700;
+}
+#touchpad button.pressed,
+#touchpad .touch-menu button:active {
+  transform: scale(0.95);
+  background: #9f543ce8;
+  border-color: #ffe795;
+  color: #fff6d1;
+  box-shadow:
+    inset 0 0 10px #ffc65f94,
+    0 0 10px #ffc65f85;
+}
+
+#touchpad .touch-menu {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 0 max(6px, 1.6cqw);
+  height: var(--bar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3em;
+  background: linear-gradient(180deg, #21192d, #191323);
+  border-bottom: 1px solid #724554;
+}
+#touchpad .touch-menu div {
+  display: flex;
+  align-items: center;
+  gap: clamp(2px, 0.6cqw, 10px);
+  height: 100%;
+}
+#touchpad .touch-menu button {
+  border-radius: 4px;
+  height: 86%;
+  min-width: clamp(35px, 6.25cqw, 75px);
+  padding: 0 0.46em;
+  font-size: clamp(11px, min(3.2cqh, 1.76cqw), 16px);
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  border-color: #755866;
+  background: #30243b;
+}
+#touchpad .touch-menu button[data-pad='Enter'] {
+  color: #281726;
+  background: linear-gradient(#ffce84, #ee9e62);
+  border-color: #ffdf99;
+}
+#touchpad .touch-menu button[data-pad='KeyZ'],
+#touchpad .touch-menu button[data-flip] {
+  color: #9ce7f8;
+  border-color: #4b7081;
+  background: #192642;
+}
+#touchpad .touch-menu button[data-pad='Escape'] {
+  background: #693744;
+  border-color: #bb7866;
+}
+#touchpad .touch-stick,
+#touchpad .touch-fight {
+  position: absolute;
+  bottom: var(--gutter);
+}
+#touchpad .touch-stick {
+  left: var(--edge);
+  width: calc(var(--unit) * 2.63);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #d7c7d48a;
+  background: radial-gradient(circle, #3929429e 0 45%, #140f2288 46% 85%, #14102668);
+  box-shadow:
+    inset 0 0 0.6em #140f3486,
+    0 0.18em 0.32em #120e2090;
+  display: grid;
+  place-items: center;
+  color: #ffe5c4c9;
+}
+#touchpad .touch-stick i {
+  position: absolute;
+  font: normal 1.25em/1 sans-serif;
+  text-shadow: 0 1px 2px #000;
+}
+#touchpad .touch-stick i:first-child {
+  top: 6%;
+}
+#touchpad .touch-stick i:nth-child(2) {
+  right: 6%;
+}
+#touchpad .touch-stick i:nth-child(3) {
+  bottom: 6%;
+}
+#touchpad .touch-stick i:nth-child(4) {
+  left: 6%;
+}
+#touchpad .touch-stick b {
+  width: 37%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid #efc88a;
+  box-shadow:
+    0 0.23em 0.44em #0e081b90,
+    inset 0 0 0.58em #ffda8677;
+  background: linear-gradient(140deg, #bc825ebb, #432339cc);
+}
+#touchpad .touch-stick.tracking b {
+  background: #cd8551eb;
+  border-color: #ffedc2;
+}
+
+#touchpad .touch-stick i,
+#touchpad .touch-stick b,
+#touchpad button > * {
+  pointer-events: none;
+}
+#touchpad .touch-use {
+  position: absolute;
+  bottom: calc(var(--unit) * 2.78 + var(--gutter));
+  left: var(--edge);
+  display: flex;
+  gap: calc(var(--unit) * 0.1);
+}
+#touchpad .touch-use button {
+  position: relative;
+  width: calc(var(--unit) * 0.89);
+  height: calc(var(--unit) * 0.89);
+  border-color: #ecc595;
+}
+#touchpad button[data-count]:after {
+  content: attr(data-count);
+  position: absolute;
+  top: -0.35em;
+  right: -0.26em;
+  background: #9f334f;
+  border: 1px solid #fd9c89;
+  color: #ffdfb3;
+  font-size: 0.86em;
+  min-width: 1.35em;
+  padding: 0.12em;
+  border-radius: 50%;
+}
+#touchpad[data-mode='camp'] .touch-use button:not([data-pad='KeyF']),
+#touchpad[data-mode='training'] .touch-use {
+  display: none;
+}
+#touchpad[data-mode='camp'] .touch-use {
+  margin-left: calc(var(--unit) * 0.85);
+}
+#touchpad .touch-fight {
+  right: var(--edge);
+  display: grid;
+  grid-template-columns: repeat(4, var(--unit));
+  grid-template-rows: repeat(2, var(--unit));
+  gap: calc(var(--unit) * 0.14);
+  align-items: center;
+  justify-items: center;
+}
+#touchpad .touch-fight button {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: #201629c9;
+}
+#touchpad .touch-fight button:nth-child(-n + 4) {
+  color: var(--color);
+  border-color: var(--color);
+  border-radius: 26%;
+  flex-direction: column;
+  gap: 3%;
+  line-height: 1.05;
+  text-shadow: 0 1px 2px #150d2b;
+}
+#touchpad .touch-fight canvas {
+  width: 48%;
+  aspect-ratio: 1;
+}
+#touchpad .touch-fight button[data-wait]:not([data-wait='']):after {
+  content: attr(data-wait);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: #0e0a19d9;
+  color: #fff7cf;
+  font:
+    bold 1.25em/1 Consolas,
+    monospace;
+}
+#touchpad button.cooling {
+  opacity: 0.58;
+}
+#touchpad .touch-fight button.pressed {
+  background: #703d40ee;
+}
+#touchpad button.charged[data-pad='Space'] {
+  background: #753343;
+  border-color: #fff6a3;
+  box-shadow:
+    0 0 0.6em #ff8f41,
+    inset 0 0 0.6em #ffae4b;
+}
+#touchpad [data-pad='KeyU'] {
+  --color: #8aecff;
+}
+#touchpad [data-pad='KeyI'] {
+  --color: #ffbc76;
+}
+#touchpad [data-pad='KeyO'] {
+  --color: #84ffd0;
+}
+#touchpad [data-pad='KeyH'] {
+  --color: #e3acff;
+}
+
+#touchpad button[data-pad='Space'] {
+  color: #ffcf7b;
+}
+#touchpad button[data-pad='KeyR'] {
+  color: #ffaaa4;
+}
+
+body.touch-layout #gameHud #trail {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  font-size: 1em;
+  padding: 0.38em 0.72em;
+  gap: 0.7em;
+}
+body.touch-layout #gameHud .plaque {
+  font-size: clamp(11px, 3.05cqh, 17px);
+  padding: 0.56em 1em;
+}
+body.touch-layout #gameHud .plaque kbd {
+  display: none;
+}
+body.touch-layout #gameHud .miniMap {
+  font-size: 0.98em;
+  gap: 0.18em;
+}
+body.touch-layout #gameHud #comparison:not(:empty) {
+  left: 50%;
+  transform: translateX(-50%);
+  top: 23%;
+  padding: 0.3em 0.6em;
+}
+body.touch-layout #gameHud #comparison div:last-child {
+  display: none;
+}
+body.touch-layout #gameHud #comparison small {
+  line-height: 1.45;
+}
+@container (max-width:590px) {
+  #touchpad .touch-menu {
+    padding-inline: 0.5cqw;
+  }
+  #touchpad .touch-menu button {
+    min-width: 5.45cqw;
+    padding: 0 0.34em;
+    font-size: 10.5px;
+  }
+  #touchpad {
+    --unit: min(6.75cqw, 14cqh);
+    --edge: 1.95cqw;
+  }
+  .touch-layout #gameHud .plaque {
+    padding-inline: 0.5em;
+  }
+}
+.touchSound,
+body.touch-layout .tuneFoot small {
+  display: none;
+}
+body.touch-layout .touchSound {
+  display: flex;
+  gap: 0.55em;
+}
+body.touch-layout #touchpad .touch-fight button[data-pad='KeyJ'] {
+  font-size: 1.15em;
+  font-weight: 800;
+  background: linear-gradient(160deg, #c45938e6, #813045e6);
+  border: 2px solid #ffce8a;
+}
+body.touch-layout #touchpad .touch-fight button[data-pad='KeyJ'].pressed {
+  background: #ffad57;
+  color: #361829;
+}
+body.touch-layout #touchpad .touch-menu button[data-pad='Enter'] {
+  text-shadow: none;
+}

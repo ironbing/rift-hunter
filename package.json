@@ -1,0 +1,22 @@
+{
+  "name": "rift-hunter",
+  "version": "0.4.2",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
+    "test": "tsx --test tests/*.test.ts",
+    "preview": "vite preview",
+    "balance": "tsx scripts/balance.ts",
+    "economy": "tsx scripts/economy.ts"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "vite": "6.4.1",
+    "tsx": "4.20.6"
+  }
+}

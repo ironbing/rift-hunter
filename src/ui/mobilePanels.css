@@ -1,0 +1,494 @@
+/* Measure the actual overlay after safe insets and rotation. The game canvas
+   can be letterboxed inside a considerably wider or taller playfield. */
+body.touch-layout :is(#panels, #veil) {
+  container-type: size;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation;
+  overscroll-behavior: contain;
+}
+body.touch-layout #panels .curtain,
+body.touch-layout #veil {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+body.touch-layout #panels .pop,
+body.touch-layout #veil article {
+  --panel-pad: clamp(9px, 1.8cqw, 26px);
+  font-size: clamp(13px, min(1.82cqw, 3.8cqh), 22px);
+  padding: 0 var(--panel-pad) 0.65em;
+  width: min(97%, 64em);
+  max-height: calc(100% - 14px);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scroll-padding-top: 3.5em;
+  line-height: 1.45;
+}
+body.touch-layout #panels .popTitle,
+body.touch-layout #veil article .heading {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  gap: 0.6em;
+  padding-block: 0.3em;
+  margin-bottom: 0.6em;
+  background: linear-gradient(110deg, #302336, #1b182b);
+}
+body.touch-layout #panels h2,
+body.touch-layout #veil h2 {
+  font-size: 1.32em;
+  letter-spacing: 0.08em;
+}
+body.touch-layout #panels .popTitle h2 {
+  flex-shrink: 0;
+}
+body.touch-layout #panels .popTitle > span {
+  text-align: right;
+}
+body.touch-layout #panels .pop .quit {
+  flex: none;
+  width: max(36px, 1.55em);
+  height: max(34px, 1.42em);
+  padding: 0;
+  background: #463043;
+  border: 1px solid #8f6469;
+}
+body.touch-layout #panels .endrow {
+  padding-top: 0.5em;
+  margin-top: 0.6em;
+  gap: 0.6em;
+}
+body.touch-layout #panels :is(.endrow, .mapLayout aside) button,
+body.touch-layout #veil article button {
+  min-height: 36px;
+  padding: 0.45em 0.9em;
+  white-space: nowrap;
+}
+body.touch-layout #panels :is(.info, .note) {
+  margin-top: 0.55em;
+  padding: 0.45em;
+}
+body.touch-layout #panels :is(.road, .tiles, .metrics, .study, .relics, .atlasGrid, .team) {
+  gap: clamp(5px, 1cqw, 16px);
+}
+
+/* Keep all three heroes and their skills visible together. */
+body.touch-layout #panels .heroes {
+  display: grid;
+  grid-template-columns: 6.4em minmax(0, 1fr);
+  width: min(98%, 68em);
+  padding-inline: min(1.3cqw, 1.1em);
+  padding-bottom: 0.32em;
+}
+body.touch-layout #panels .heroes .popTitle {
+  grid-area: 1 / 1 / 2 / -1;
+  margin-bottom: 0.35em;
+}
+body.touch-layout #panels .heroes .team {
+  grid-column: 1 / -1;
+}
+body.touch-layout #panels .heroes .endrow {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  grid-area: 1 / 2;
+  justify-content: start;
+  pointer-events: none;
+  font-size: 0.95em;
+  margin: 0 0 0.35em;
+  padding-top: 0;
+  border: 0;
+}
+body.touch-layout #panels .heroes .endrow > span:first-child,
+body.touch-layout #panels .pickHero .numKey {
+  display: none;
+}
+body.touch-layout #panels .pickHero canvas[data-cast] {
+  height: clamp(84px, min(16cqw, 65cqh - 8em), 13em);
+  object-position: 50% 82%;
+}
+body.touch-layout #panels .pickHero strong {
+  font-size: 1.22em;
+  margin-top: 0.24em;
+}
+body.touch-layout #panels .pickHero small {
+  margin: 0;
+  font-size: 0.92em;
+}
+body.touch-layout #panels .pickHero .weapon {
+  margin: 0.23em 0.46em;
+  padding-block: 0;
+}
+body.touch-layout #panels .pickHero .weapon span {
+  flex: none;
+}
+body.touch-layout #panels .pickHero .talent {
+  padding: 0.05em 0.55em 0.32em;
+  line-height: 1.4;
+  font-size: 0.95em;
+}
+body.touch-layout #panels .pickHero .ability {
+  display: flex;
+  justify-content: space-around;
+  margin: 0 0.14em 0.32em;
+  padding-top: 0.36em;
+  gap: 0;
+}
+body.touch-layout #panels .ability span {
+  gap: 0.2em;
+  font-size: min(0.9em, 1.72cqw);
+}
+body.touch-layout #panels .ability canvas {
+  width: 2em;
+  height: 2em;
+}
+
+@container (max-height: 444px) {
+  body.touch-layout #panels .pickHero small {
+    display: none;
+  }
+  body.touch-layout #panels .pickHero .talent {
+    padding-bottom: 0.16em;
+  }
+}
+
+/* Camp, expeditions and rewards */
+body.touch-layout #panels .road {
+  margin-bottom: 0.55em;
+}
+body.touch-layout #panels .road > div {
+  padding: 0.15em;
+}
+body.touch-layout #panels .road canvas {
+  width: min(11cqw, 20cqh, 7em);
+}
+body.touch-layout #panels :is(.tiles, .study) button {
+  min-height: 4.4em;
+  padding: 0.58em 0.22em;
+}
+body.touch-layout #panels .atlasGrid > div {
+  grid-template-rows: auto;
+  align-content: start;
+}
+body.touch-layout #panels .atlasGrid > div > div {
+  padding: 0.44em;
+  font-size: 1em;
+}
+body.touch-layout #panels .mapLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(27%, 15em);
+  min-height: min(17em, 64cqh);
+}
+body.touch-layout #panels .mapLayout aside {
+  width: auto;
+  padding-left: 0.7em;
+  gap: 0.32em;
+}
+body.touch-layout #panels .mapLayout aside small {
+  line-height: 1.42;
+}
+body.touch-layout #panels .mapLayout .paths {
+  max-width: 100%;
+  font-size: clamp(10.5px, min(1.9cqw, 3.46cqh), 1em);
+}
+body.touch-layout #panels .pop.map {
+  padding-bottom: 0.24em;
+}
+body.touch-layout #panels .map .endrow {
+  margin-top: 0.24em;
+  padding-top: 0.3em;
+}
+body.touch-layout #panels .mapLayout .paths button {
+  width: min(5em, 9cqw);
+  height: max(30px, 2.56em);
+  font-size: 1em;
+}
+body.touch-layout #panels .relics button > div {
+  gap: 0.42em;
+  padding: 0.58em 0.68em;
+}
+body.touch-layout #panels :is(.rune, .sigil) {
+  font-size: min(2.15em, 7.6cqh);
+}
+body.touch-layout #panels .relics kbd {
+  display: none;
+}
+body.touch-layout #panels :is(.market, .reward) button {
+  min-height: min(12.5em, 50cqh);
+  gap: 0.56em;
+}
+body.touch-layout #panels .scoreline {
+  margin-bottom: 0.42em;
+}
+body.touch-layout #panels .scoreline canvas {
+  width: min(29cqh, 10em);
+}
+body.touch-layout #panels .scoreline strong {
+  font-size: 4.25em;
+}
+body.touch-layout #panels .metrics > div {
+  padding: 0.44em 0;
+}
+body.touch-layout #panels .pop.forfeit {
+  width: min(84%, 34em);
+}
+
+/* Pause, move list and sliders */
+body.touch-layout #veil article {
+  font-size: clamp(13px, min(1.85cqw, 4cqh), 22px);
+}
+body.touch-layout #veil article button kbd {
+  display: none;
+}
+body.touch-layout #veil #pausePane {
+  width: min(90%, 25em);
+  padding: 1.05em 1.6em;
+  min-width: 0;
+}
+body.touch-layout #veil #record {
+  margin: 0.65em 0;
+}
+body.touch-layout #veil #pausePane button {
+  margin-top: 0.45em;
+  min-height: 40px;
+}
+body.touch-layout #veil #help .columns {
+  display: grid;
+  grid-template-columns: 1fr 1.18fr 0.98fr;
+  gap: 0.75em;
+}
+body.touch-layout #veil #help .columns > div {
+  min-width: 0;
+  margin: 0;
+}
+body.touch-layout #veil #help h3 {
+  margin-bottom: 0.55em;
+}
+body.touch-layout #veil #help .columns p {
+  font-size: 0.96em;
+  line-height: 1.63;
+  white-space: normal;
+  margin-bottom: 0.11em;
+}
+body.touch-layout #veil #help .columns kbd {
+  height: 1.65em;
+}
+body.touch-layout #veil .route {
+  padding: 0.4em 0.72em;
+  margin: 0.42em 0;
+  line-height: 1.55;
+}
+body.touch-layout #veil #tune {
+  width: min(96%, 51em);
+}
+body.touch-layout #veil #sliders {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5em 1.45em;
+  margin: 0.52em 0;
+}
+body.touch-layout #veil #sliders label {
+  grid-template-columns: 4.8em minmax(0, 1fr) 5.3em;
+  min-height: 34px;
+  padding: 0;
+  border: none;
+}
+body.touch-layout #veil #sliders input {
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+}
+body.touch-layout #veil #switches {
+  padding: 0.52em 0;
+}
+body.touch-layout #veil #switches button {
+  flex: 1;
+}
+body.touch-layout #veil .tuneFoot {
+  margin-top: 0.52em;
+}
+
+/* The workshop keeps a fixed tab strip. Each pane scrolls independently. */
+body.touch-layout #panels .workshop :is(.ws-panel, .ws-modal, .ws-message, .ws-fx) {
+  font-size: clamp(12px, min(1.72cqw, 3.65cqh), 21px);
+}
+body.touch-layout #panels .ws-panel {
+  inset: 0.37em;
+  grid-template-rows: max(38px, 3em) minmax(0, 1fr);
+}
+body.touch-layout #panels .ws-top {
+  padding: 0 0.45em;
+  gap: 0.5em;
+}
+body.touch-layout #panels .ws-tabs button {
+  padding: 0 0.8em;
+  font-size: 1.1em;
+}
+body.touch-layout #panels .ws-funds {
+  gap: 0.86em;
+}
+body.touch-layout #panels .ws-close {
+  flex: none;
+  width: max(36px, 1.5em);
+  height: max(34px, 1.35em);
+}
+body.touch-layout #panels .ws-body {
+  gap: 0.4em;
+  padding: 0.42em;
+}
+body.touch-layout #panels .ws-pane {
+  gap: 0.43em;
+  padding: 0.54em;
+}
+body.touch-layout #panels .ws-settings {
+  padding: 0.65em;
+  gap: 0.62em;
+}
+body.touch-layout #panels .ws-settings .ws-pane {
+  padding: 0.92em;
+  gap: 0.67em;
+}
+body.touch-layout #panels .ws-modal > div {
+  max-height: 95%;
+  overflow: auto;
+  padding: 1em 1.4em;
+  line-height: 1.65;
+}
+body.touch-layout #panels .workshop :is(select, input[type='number'], .ws-filter button) {
+  padding-inline: 0.2em;
+  min-height: 30px;
+}
+body.touch-layout #panels .ws-bag .ws-title select {
+  font-size: 0.87em;
+  margin-left: 0.38em;
+  min-width: 5.45em;
+}
+body.touch-layout #panels .ws-order {
+  gap: 0.32em;
+}
+body.touch-layout #panels .ws-order select {
+  width: 6.55em;
+}
+body.touch-layout #panels .ws-order input[type='number'] {
+  width: 3.15em;
+  appearance: textfield;
+}
+body.touch-layout #panels .ws-order input::-webkit-inner-spin-button {
+  appearance: none;
+}
+body.touch-layout #panels .ws-grid {
+  min-height: 6.45em;
+  gap: 0.35em;
+}
+body.touch-layout #panels .ws-grid .ws-empty {
+  gap: 0.1em;
+}
+body.touch-layout #panels .ws-grid .ws-empty > span {
+  font-size: 1.6em;
+}
+body.touch-layout #panels .ws-worn {
+  flex: none;
+  gap: 0.3em;
+}
+body.touch-layout #panels .ws-stats {
+  padding-block: 0.42em;
+  gap: 0.2em 0.54em;
+}
+body.touch-layout #panels .ws-set-scroll {
+  flex: none;
+  min-height: 0;
+  overflow: visible;
+}
+body.touch-layout #panels .ws-plans {
+  gap: 0.2em;
+  flex-wrap: wrap;
+}
+body.touch-layout #panels .ws-plans button {
+  min-height: 31px;
+  padding-inline: 0.45em;
+}
+body.touch-layout #panels .ws-row {
+  gap: 0.32em;
+}
+body.touch-layout #panels .ws-row button {
+  min-height: max(32px, 2.35em);
+  padding-inline: 0.34em;
+}
+body.touch-layout #panels .ws-checks label {
+  min-height: 32px;
+  padding-right: 0.35em;
+}
+body.touch-layout #panels .ws-checks input {
+  width: 1.34em;
+  height: 1.34em;
+}
+body.touch-layout #panels .ws-item-head {
+  gap: 0.5em;
+  padding-bottom: 0.4em;
+}
+body.touch-layout #panels .ws-badge {
+  width: 3.46em;
+}
+body.touch-layout #panels .ws-forging .ws-worn {
+  padding-bottom: 0.35em;
+}
+body.touch-layout #panels .ws-anvil {
+  gap: 0.18em;
+}
+body.touch-layout #panels .ws-anvil > small:last-child {
+  display: none;
+}
+body.touch-layout #panels .ws-anvil .ws-next {
+  min-height: 0;
+  flex: none;
+}
+body.touch-layout #panels .ws-chance {
+  font-size: 0.91em;
+  letter-spacing: -0.03em;
+}
+body.touch-layout #panels .ws-orbit {
+  font-size: clamp(8px, 2.5cqh, 1em);
+  flex: none;
+}
+body.touch-layout #panels .ws-anvil button {
+  position: sticky;
+  bottom: 0;
+  min-height: max(34px, 2.1em);
+}
+@container (min-width: 610px) {
+  body.touch-layout #panels .ws-body {
+    grid-template-columns: 26fr 43fr 31fr;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  body.touch-layout #panels .ws-forging {
+    grid-template-columns: 43fr 27fr 30fr;
+  }
+  body.touch-layout #panels .ws-body > .ws-pane {
+    grid-area: auto;
+  }
+}
+@container (max-width: 609px) {
+  body.touch-layout #panels .ws-body {
+    grid-template-columns: 1.1fr 1fr;
+  }
+  body.touch-layout #panels .ws-tabs button {
+    padding-inline: 0.52em;
+  }
+  body.touch-layout #panels .ws-funds {
+    font-size: 0.95em;
+    gap: 0.52em;
+  }
+  body.touch-layout #panels .ws-profile .ws-worn {
+    gap: 0.6em;
+  }
+  body.touch-layout #panels .heroes .endrow {
+    display: none;
+  }
+  body.touch-layout #panels .popTitle > span {
+    font-size: 0.9em;
+  }
+  body.touch-layout #panels .atlasGrid,
+  body.touch-layout #veil #help .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

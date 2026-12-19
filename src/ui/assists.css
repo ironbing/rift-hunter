@@ -1,0 +1,107 @@
+.assists {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.68em;
+  gap: 0.7em;
+}
+.assists button,
+body.touch-layout #veil .assists button {
+  border-radius: 3px;
+  min-height: 2.55em;
+  border: 1px solid #685569;
+  background: #211d30;
+  padding: 0.32em 0.92em;
+  gap: 0.55em;
+  font-size: 0.96em;
+  color: #c3bad1;
+}
+.assists button[aria-pressed='true'],
+body.touch-layout #veil .assists button[aria-pressed='true'] {
+  color: #ccfff4;
+  background: #1f3540;
+  border-color: #4f9388;
+}
+.assists button:disabled {
+  opacity: 0.45;
+}
+.assists i {
+  width: 1.12em;
+  height: 1.12em;
+  border: 1px solid #937b95;
+  display: grid;
+  place-items: center;
+  background: #100e1c;
+}
+.assists [aria-pressed='true'] i {
+  border-color: #75ebca;
+  background: #6edabd;
+}
+.assists [aria-pressed='true'] i:before {
+  content: '';
+  width: 0.3em;
+  height: 0.61em;
+  border: solid #0e353b;
+  border-width: 0 0.17em 0.17em 0;
+  transform: translateY(-0.07em) rotate(42deg);
+}
+#battleExit {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff2d4;
+  background: #171629f5;
+  border: 1px solid #cca36a;
+  gap: 0.85em;
+  box-shadow: 0 0.25em #0c091ea8;
+  padding: 0.32em 0.42em 0.42em 0.85em;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.06em;
+}
+#battleExit:before {
+  position: absolute;
+  content: '';
+  left: 0;
+  bottom: 0;
+  width: var(--progress);
+  height: 2px;
+  background: #7ce2bf;
+}
+#battleExit strong {
+  background: #703c42;
+  border: 1px solid #d59163;
+  padding: 0.31em 0.65em;
+  color: #ffdf9d;
+}
+.touch-layout #battleExit {
+  min-height: 34px;
+  font-size: clamp(10.5px, 3.15cqh, 16px);
+}
+.touch-layout #panels .portal .assists {
+  margin-top: 0.45em;
+}
+.touch-layout #panels .assists button {
+  min-height: 34px;
+}
+@container (max-height:360px) {
+  body.touch-layout #panels .portal .road canvas {
+    width: 14cqh;
+  }
+  body.touch-layout #panels .portal .tiles button {
+    min-height: 3.1em;
+    padding-block: 0.23em;
+  }
+  body.touch-layout #panels .portal .info {
+    padding: 0.25em;
+    margin-top: 0.35em;
+  }
+  body.touch-layout #panels .portal .endrow {
+    margin-top: 0.25em;
+    padding-top: 0.32em;
+  }
+  .touch-layout #battleExit {
+    gap: 0.45em;
+    padding: 0.2em 0.25em 0.25em 0.5em;
+  }
+}

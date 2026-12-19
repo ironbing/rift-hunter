@@ -1,0 +1,179 @@
+.pop.heroes {
+  width: 93%;
+  padding: 0.76em 1.6em 0.65em;
+  max-height: 96%;
+}
+.heroes .popTitle {
+  margin-bottom: 0.62em;
+  padding-bottom: 0.36em;
+}
+.heroes .endrow {
+  margin-top: 0.56em;
+  padding-top: 0.46em;
+  font-size: 0.92em;
+}
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.12em;
+}
+.pop .pickHero {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  position: relative;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #231c31;
+  text-align: left;
+  align-items: stretch;
+  border: 1px solid #6a5360;
+  transition:
+    box-shadow 0.18s,
+    translate 0.18s;
+}
+.pickHero canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+.pickHero canvas[data-cast] {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.53;
+  object-fit: cover;
+  object-position: 50% 80%;
+  border-bottom: 0.17em solid var(--accent);
+}
+.pop .pickHero:not(:disabled):hover,
+.pop .pickHero:focus-visible {
+  border-color: var(--accent);
+  translate: 0 -0.25em;
+  background: #322335;
+  box-shadow:
+    0 0.25em 1em #0b071ab0,
+    0 0 0 0.08em var(--accent);
+  color: inherit;
+}
+.pickHero .numKey {
+  position: absolute;
+  top: 0.59em;
+  left: 0.65em;
+  color: #ffe3bd;
+  background: #180f25de;
+  display: grid;
+  place-items: center;
+  font: bold 1em/1 Consolas;
+  width: 1.8em;
+  height: 1.8em;
+  border: 1px solid var(--accent);
+}
+.pop .pickHero strong {
+  color: var(--accent);
+  font-size: 1.32em;
+  text-align: center;
+  line-height: 1.32;
+  margin-top: 0.45em;
+  letter-spacing: 0.055em;
+}
+.pickHero small {
+  text-align: center;
+  margin: 0.15em 0;
+  font-size: 0.87em;
+}
+.pickHero .weapon {
+  display: flex;
+  align-items: center;
+  gap: 0.32em;
+  margin: 0.25em 0.9em;
+  padding: 0.16em 0.24em;
+  background: #100e1d99;
+  font-size: 0.94em;
+  color: #ffedbf;
+}
+.weapon img {
+  font-size: 0.74em;
+}
+.weapon span {
+  margin-left: auto;
+  padding-right: 0.36em;
+  color: #cfc6dd;
+}
+.pickHero .talent {
+  font-size: 0.92em;
+  line-height: 1.56;
+  flex: 1;
+  padding: 0.2em 1em 0.57em;
+  color: #ece0e0;
+}
+.pickHero .ability {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.2em;
+  margin: 0 0.8em 0.83em;
+  border-top: 1px solid #5b4257;
+  padding-top: 0.72em;
+}
+.ability span {
+  display: grid;
+  justify-items: center;
+  gap: 0.42em;
+  font-size: 0.78em;
+  white-space: nowrap;
+  color: #d8cbe3;
+}
+.ability canvas {
+  width: 2.36em;
+  height: 2.36em;
+  border: 1px solid #7f6575;
+}
+#gameHud .swapHero {
+  position: absolute;
+  left: 1.7%;
+  bottom: 3%;
+  border: 1px solid #d89968;
+  background: #1a1328ed;
+  color: #ffdfa1;
+  gap: 0.7em;
+  padding: 0.47em 0.86em;
+  box-shadow: 0 0.18em #10091d;
+}
+#gameHud .swapHero:hover {
+  color: #fff9dc;
+  border-color: #fcd481;
+  background: #613f47;
+}
+#gameHud .swapHero kbd {
+  font-size: 0.85em;
+}
+#gameHud .swapHero b {
+  color: #ebdfea;
+  font-weight: 400;
+  border-left: 1px solid #866474;
+  padding-left: 0.72em;
+}
+#gameHud .swapHero span {
+  font-size: 0.94em;
+}
+#gameHud .swapHero:after {
+  content: '⇄';
+  font-size: 1.15em;
+}
+.touch-layout #gameHud .swapHero {
+  display: none;
+}
+#help .columns {
+  grid-template-columns: 1fr 1.22fr 0.88fr;
+}
+#help .columns p {
+  font-size: 0.91em;
+}
+.pop.atlas {
+  width: 94%;
+  font-size: 0.945em;
+}
+@media (max-width: 600px) {
+  #help .columns {
+    display: block;
+  }
+}

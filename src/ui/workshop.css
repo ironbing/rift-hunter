@@ -1,0 +1,1290 @@
+/* Local scale follows the 16:9 game surface, including fullscreen. */
+.workshop {
+  --ws-muted: #ab9fb8;
+  --ws-line: #473b53;
+  --ws-gold: #ffcd88;
+  --ws-paper: #f9edde;
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  color: #e8e0ec;
+  text-align: left;
+  font-family: 'Microsoft YaHei UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  line-height: 1.42;
+  font-variant-numeric: tabular-nums;
+  background: #08060fa1;
+  container: workshop / inline-size;
+  overflow: hidden;
+  cursor: default;
+}
+.workshop *,
+.workshop *::before,
+.workshop *::after {
+  box-sizing: border-box;
+}
+.workshop * {
+  scrollbar-width: thin;
+  scrollbar-color: #796078 #191420;
+}
+.workshop .ws-panel,
+.workshop .ws-modal,
+.workshop .ws-message,
+.workshop .ws-fx {
+  font-size: clamp(11px, 1.395cqw, 25px);
+}
+.workshop .ws-panel {
+  position: absolute;
+  inset: 0.88em;
+  display: grid;
+  grid-template-rows: 3.82em minmax(0, 1fr);
+  background: linear-gradient(100deg, #201b30f7 0%, #191524fa 58%, #251c2afa);
+  box-shadow:
+    0 0 0 0.18em #130f1c,
+    0 0 0 0.25em #5b4557,
+    0 1.2em 3em #080511ba;
+  border: 1px solid #a88168;
+  overflow: hidden;
+}
+.workshop .ws-top,
+.workshop .ws-tabs,
+.workshop .ws-funds,
+.workshop .ws-funds span,
+.workshop .ws-row,
+.workshop .ws-title,
+.workshop .ws-order,
+.workshop .ws-plans,
+.workshop .ws-cost,
+.workshop .ws-cost span,
+.workshop .ws-item-head,
+.workshop .ws-line {
+  display: flex;
+  align-items: center;
+}
+.workshop .ws-top {
+  padding: 0 1.12em;
+  gap: 1.35em;
+  background: linear-gradient(90deg, #3c293b, #251f36 65%, #211b2f);
+  border-bottom: 1px solid #67505c;
+}
+.workshop .ws-tabs {
+  height: 100%;
+  gap: 0.32em;
+  margin-right: auto;
+}
+.workshop button,
+.workshop select,
+.workshop input {
+  color: #eadfe7;
+  background: #30283d;
+  border: 1px solid #594961;
+  font: inherit;
+  text-align: center;
+  padding: 0.42em 0.64em;
+  line-height: 1.3;
+  margin: 0;
+  border-radius: 0.19em;
+  min-width: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.workshop button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    inset 0 1px #ffffff08,
+    0 0.16em #100d1a;
+}
+.workshop button:disabled {
+  opacity: 0.46;
+  cursor: default;
+  filter: saturate(0.52);
+}
+.workshop .ws-tabs button {
+  position: relative;
+  height: 100%;
+  font-weight: 600;
+  padding: 0 1.1em;
+  font-size: 1.12em;
+  color: #cdbbcc;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+.workshop .ws-tabs button.ws-active {
+  color: #ffda96;
+  background: linear-gradient(transparent, #93534556);
+  box-shadow: inset 0 -0.17em #edac62;
+}
+.workshop .ws-tabs button.ws-active::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 0.48em;
+  height: 0.48em;
+  background: #ffd999;
+  bottom: -0.11em;
+  left: calc(50% - 0.24em);
+  transform: rotate(45deg);
+  box-shadow: 0 0 0.6em #ff893599;
+}
+.workshop .ws-funds,
+.workshop .ws-cost {
+  gap: 1.55em;
+  color: #ffdb8e;
+  font:
+    700 1.14em Consolas,
+    monospace;
+}
+.workshop .ws-funds span,
+.workshop .ws-cost span {
+  gap: 0.52em;
+}
+.workshop .ws-funds span + span,
+.workshop .ws-cost span + span {
+  color: #a8eefa;
+}
+.workshop .ws-coin,
+.workshop .ws-gem {
+  position: relative;
+  display: inline-block;
+  width: 0.91em;
+  height: 0.91em;
+  background: #df8d29;
+  border: 0.13em solid #ffdc70;
+  box-shadow:
+    inset 0.12em 0.12em #93492b,
+    0 0.1em #954027;
+  border-radius: 35%;
+}
+.workshop .ws-coin::after {
+  content: '';
+  position: absolute;
+  inset: 20% 38%;
+  background: #ffec95;
+}
+.workshop .ws-gem {
+  width: 0.76em;
+  height: 0.88em;
+  transform: rotate(42deg);
+  border-radius: 13%;
+  border-color: #82e1ef;
+  background: linear-gradient(45deg, #5b83cc 45%, #96f0ff 46%);
+  box-shadow:
+    inset 0.12em -0.13em #4770bb,
+    0 0.1em #243868;
+}
+.workshop .ws-close {
+  font:
+    1.7em/1 Arial,
+    sans-serif;
+  width: 1.31em;
+  height: 1.31em;
+  padding: 0;
+}
+.workshop .ws-body,
+.workshop .ws-settings {
+  display: grid;
+  grid-template-columns: 25.9fr 42fr 32.1fr;
+  gap: 0.78em;
+  padding: 0.84em;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.workshop .ws-forging {
+  grid-template-columns: 41fr 29fr 30fr;
+}
+.workshop .ws-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68em;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.92em;
+  background: #1c192a;
+  border: 1px solid var(--ws-line);
+  box-shadow: inset 0 0 2em #14102188;
+}
+.workshop .ws-title {
+  justify-content: space-between;
+  gap: 0.35em;
+  line-height: 1.45;
+}
+.workshop .ws-title strong {
+  color: var(--ws-paper);
+  letter-spacing: 0.09em;
+  font-weight: 700;
+  font-size: 1.14em;
+}
+.workshop .ws-title > span {
+  color: var(--ws-muted);
+  font-size: 0.94em;
+}
+.workshop .ws-bag .ws-title {
+  flex-wrap: wrap;
+}
+.workshop .ws-bag .ws-title select {
+  margin-left: 0.65em;
+  font-size: 0.8em;
+  font-weight: 500;
+  min-width: 6.1em;
+  color: var(--ws-gold);
+  background: #282238;
+  border-color: #634a57;
+}
+.workshop .ws-gold,
+.workshop .ws-title .ws-power {
+  color: var(--ws-gold);
+}
+.workshop .ws-power b:first-child {
+  font:
+    700 1.4em Consolas,
+    monospace;
+}
+.workshop .ws-profile .ws-title small {
+  font-size: 0.75em;
+  letter-spacing: 0.03em;
+  font-weight: 500;
+}
+.workshop .ws-profile .ws-title {
+  flex-wrap: wrap;
+}
+.workshop small,
+.workshop .ws-note {
+  color: var(--ws-muted);
+  font-size: 0.91em;
+  line-height: 1.48;
+}
+.workshop p {
+  margin: 0;
+  line-height: 1.55;
+}
+.workshop .ws-plus,
+.workshop .ws-lit {
+  color: #81e4ab;
+}
+.workshop .ws-minus,
+.workshop .ws-cost .ws-minus {
+  color: #ff827d;
+}
+.workshop .ws-row {
+  gap: 0.52em;
+}
+.workshop .ws-row button {
+  flex: 1 1 auto;
+  min-height: 2.6em;
+}
+.workshop .ws-hot,
+.workshop .ws-settings .ws-active {
+  color: #fff1d0;
+  font-weight: 700;
+  border-color: #d79151;
+  background: linear-gradient(#a85b3b, #803c39);
+  box-shadow:
+    inset 0 1px #ffdfac4d,
+    0 0.16em #130f1d;
+}
+.workshop .ws-danger {
+  background: #3b212f;
+  color: #ffc0ae;
+  border-color: #874953;
+}
+.workshop button:not(:disabled):hover,
+.workshop button:not(:disabled):focus-visible,
+.workshop input:focus,
+.workshop select:focus {
+  color: #fff3cb;
+  outline: none;
+  border-color: #ddab79;
+  background-color: #493447;
+  box-shadow: 0 0 0.42em #c1875f3b;
+}
+.workshop .ws-hot:not(:disabled):hover {
+  filter: brightness(1.2);
+}
+.workshop .ws-worn,
+.workshop .ws-grid {
+  display: grid;
+  gap: 0.42em;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+}
+.workshop .ws-worn {
+  justify-content: space-between;
+}
+.workshop .ws-forging .ws-worn {
+  display: flex;
+  justify-content: flex-start;
+  padding-bottom: 0.55em;
+  border-bottom: 1px solid var(--ws-line);
+}
+.workshop .ws-forging .ws-worn > * {
+  width: 3.6em;
+}
+.workshop .ws-tile,
+.workshop .ws-empty-slot,
+.workshop .ws-badge {
+  --tone: #a198b1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  padding: 0;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 1px;
+  border: 1px solid color-mix(in srgb, var(--tone) 71%, #292239);
+  background: radial-gradient(ellipse at 52% 85%, color-mix(in srgb, var(--tone) 19%, #251c30), #110f1e 88%);
+  box-shadow: inset 0 0 0 0.13em #110d1b;
+  isolation: isolate;
+}
+.workshop .ws-tile::after {
+  content: '';
+  position: absolute;
+  inset: auto 0.16em 0.1em;
+  height: 7%;
+  background: linear-gradient(90deg, transparent, var(--tone), transparent);
+  opacity: 0.48;
+  z-index: -1;
+}
+.workshop .ws-empty-slot {
+  border-color: #483b54;
+  border-style: dashed;
+  color: #96879f;
+  background: #181422;
+}
+.workshop .ws-tile img.gear-icon,
+.workshop .ws-badge img.gear-icon {
+  width: 83% !important;
+  height: 83% !important;
+  position: absolute;
+  inset: 7% 8%;
+  pointer-events: none;
+}
+.workshop .ws-tile img.gear-icon {
+  filter: drop-shadow(0 0.12em 0.06em #080710);
+}
+.workshop button.ws-tile.ws-chosen,
+.workshop button.ws-tile:hover {
+  outline: 0.13em solid #ffca74;
+  outline-offset: 0.08em;
+  box-shadow: inset 0 0 1.2em #f4973744;
+  border-color: #fff2cc;
+  z-index: 1;
+}
+.workshop .ws-tag,
+.workshop .ws-lv,
+.workshop .ws-enh {
+  position: absolute;
+  line-height: 1;
+  padding: 0;
+  pointer-events: none;
+  text-shadow:
+    1px 1px #151025,
+    1px -1px #151025,
+    -1px -1px #151025,
+    -1px 1px #151025,
+    0 0.1em 0.2em #0b0919;
+}
+.workshop .ws-tag {
+  font: 700 1.12em/1 system-ui;
+  top: 0.07em;
+  left: 0.1em;
+}
+.workshop .ws-enh,
+.workshop .ws-lv {
+  font:
+    700 0.92em/1 Consolas,
+    monospace;
+  letter-spacing: -0.04em;
+}
+.workshop .ws-enh {
+  top: 0.19em;
+  right: 0.2em;
+  color: #ffdb86;
+}
+.workshop .ws-lv {
+  bottom: 0.15em;
+  left: 0.2em;
+  color: #eee8ec;
+}
+.workshop .ws-lock {
+  position: absolute;
+  right: 0.21em;
+  bottom: 0.24em;
+  width: 0.74em;
+  height: 0.58em;
+  background: #ffcc62;
+  box-shadow: 0 0 0 1px #1e1327;
+  border-radius: 1px;
+}
+.workshop .ws-lock::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 12%;
+  width: 76%;
+  height: 0.48em;
+  border: 0.14em solid #ffedb0;
+  border-radius: 40% 40% 0 0;
+  border-bottom: 0;
+}
+.workshop .ws-stats,
+.workshop .ws-sets {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.36em 0.82em;
+  font-size: 0.92em;
+}
+.workshop .ws-stats {
+  border-block: 1px solid var(--ws-line);
+  padding: 0.7em 0;
+  color: #c0b4cb;
+}
+.workshop .ws-stats span {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.workshop .ws-stats b {
+  color: #f2e9e4;
+  font-weight: 500;
+}
+.workshop .ws-stats span b + b,
+.workshop .ws-power b + b {
+  position: absolute;
+  right: 0;
+  padding: 0 0.34em;
+  color: #7bffa5;
+  background: #202635;
+  text-shadow: 0 0 0.25em #174e23;
+  animation: ws-up 1.5s ease-out both;
+  z-index: 2;
+}
+.workshop .ws-power {
+  position: relative;
+}
+.workshop .ws-stats span b.ws-minus {
+  color: #ff827d;
+}
+.workshop .ws-sets {
+  gap: 0.35em 0.3em;
+  font-size: 0.885em;
+  white-space: nowrap;
+}
+.workshop .ws-set-scroll {
+  flex: 1;
+  min-height: 4em;
+  overflow: auto;
+  color: #dcd2e0;
+  font-size: 0.91em;
+  line-height: 1.6;
+  padding-right: 0.2em;
+}
+.workshop .ws-set-scroll span {
+  color: var(--ws-muted);
+}
+.workshop .ws-set-scroll p + p {
+  margin-top: 0.3em;
+}
+.workshop .ws-filter {
+  display: grid;
+  gap: 0.38em;
+  grid-template-columns: 1fr 1fr 1fr auto;
+}
+.workshop .ws-order {
+  gap: 0.43em;
+  color: var(--ws-muted);
+}
+.workshop .ws-order span {
+  margin-left: auto;
+}
+.workshop select,
+.workshop input,
+.workshop .ws-filter button {
+  font-size: 0.97em;
+  padding: 0.32em 0.36em;
+  height: 2.1em;
+  color: #eee0e8;
+  background: #2c243a;
+  border-color: #53435c;
+  text-align: center;
+  box-shadow: none;
+}
+.workshop .ws-order select {
+  width: 7.2em;
+}
+.workshop input[type='number'] {
+  width: 3.8em;
+  cursor: text;
+}
+.workshop .ws-grid {
+  position: relative;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow: auto;
+  flex: 1;
+  min-height: 6em;
+  padding: 0.39em;
+  background: #14111f;
+  border: 1px solid #372d43;
+  align-content: start;
+}
+.workshop .ws-pending .ws-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.workshop .ws-pending p {
+  font-size: 0.93em;
+  color: #c2b7ca;
+}
+.workshop .ws-empty {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  text-align: center;
+  color: #d0c0cf;
+  grid-column: 1/-1;
+  margin: auto;
+}
+.workshop .ws-grid .ws-empty {
+  position: absolute;
+  inset: 0;
+}
+.workshop .ws-empty > span {
+  font: 500 2.1em/1.25 Georgia;
+  color: #cd9064;
+}
+.workshop .ws-plans {
+  justify-content: space-between;
+  color: var(--ws-gold);
+  font-size: 0.96em;
+}
+.workshop .ws-plans span {
+  display: flex;
+  gap: 0.1em;
+}
+.workshop .ws-plans button {
+  padding: 0.32em 0.57em;
+}
+.workshop .ws-plans button:first-child {
+  background: #423347;
+  color: #ffe3b1;
+  font-family: Consolas, monospace;
+}
+.workshop .ws-checks {
+  gap: 0.62em;
+}
+.workshop .ws-checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+  cursor: pointer;
+  font-size: 0.95em;
+}
+.workshop .ws-checks input {
+  height: 1em;
+  accent-color: var(--ws-gold);
+}
+.workshop .ws-marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em 0.8em;
+  max-height: 5em;
+  overflow: auto;
+  font-size: 0.94em;
+  color: var(--ws-muted);
+}
+.workshop .ws-marks b {
+  color: var(--ws-gold);
+}
+.workshop .ws-marks span {
+  cursor: help;
+}
+.workshop .ws-inspect {
+  background: linear-gradient(155deg, #2e2234, #1b1727 44%);
+}
+.workshop .ws-item-head {
+  gap: 0.82em;
+  padding-bottom: 0.65em;
+  border-bottom: 1px solid var(--ws-line);
+}
+.workshop .ws-badge {
+  flex: none;
+  width: 4.48em;
+}
+.workshop .ws-item-head strong {
+  font-size: 1.18em;
+  display: block;
+  margin-bottom: 0.22em;
+  overflow-wrap: anywhere;
+}
+.workshop .ws-item-head small {
+  font-size: 0.89em;
+}
+.workshop .ws-info {
+  flex: 1;
+  min-height: 5em;
+  overflow: auto;
+  padding-right: 0.34em;
+  line-height: 1.55;
+}
+.workshop .ws-line {
+  gap: 0.45em;
+  justify-content: space-between;
+  font-size: 0.98em;
+  color: #d0c6dc;
+  margin-bottom: 0.15em;
+}
+.workshop .ws-line b {
+  margin-left: auto;
+  color: #f6edf3;
+  font-weight: 600;
+}
+.workshop .ws-line b + b {
+  margin-left: 0;
+}
+.workshop .ws-main .ws-line,
+.workshop .ws-main .ws-line b {
+  color: #ffe0a2;
+}
+.workshop .ws-line b.ws-plus {
+  color: #81e4ab;
+}
+.workshop .ws-line b.ws-minus {
+  color: #ff827d;
+}
+.workshop .ws-legend {
+  font-size: 0.95em;
+  color: #dbacfe;
+  padding-top: 0.46em;
+}
+.workshop .ws-compare {
+  background: #151120;
+  border-left: 0.18em solid #6d5264;
+  margin: 0.7em 0;
+  padding: 0.42em 0.6em;
+  color: #d4c9da;
+  font-size: 0.91em;
+  line-height: 1.62;
+}
+.workshop .ws-set-detail,
+.workshop .ws-note {
+  border-top: 1px solid var(--ws-line);
+  margin-top: 0.78em;
+  padding-top: 0.62em;
+}
+.workshop .ws-set-detail p {
+  margin-top: 0.27em;
+  font-size: 0.91em;
+  color: #aea2bd;
+}
+.workshop .ws-set-detail p.ws-lit {
+  color: #f1e7e0;
+}
+
+.workshop .ws-anvil {
+  overflow: auto;
+  text-align: center;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.35em;
+  background: radial-gradient(ellipse at 50% 32%, #623439 0%, #302036 33%, #1d1729 67%);
+  border-color: #76505b;
+}
+.workshop .ws-anvil > strong {
+  color: var(--ws-paper);
+  font-size: 1.09em;
+}
+.workshop .ws-orbit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 7.7em;
+  min-height: 6em;
+  filter: drop-shadow(0 0 0.84em #f79d5066);
+  margin: 0.35em auto;
+}
+.workshop .ws-orbit > div,
+.workshop .ws-orbit > div::before,
+.workshop .ws-orbit > div::after {
+  position: absolute;
+  width: 7.4em;
+  height: 7.4em;
+  border: 1px solid #f1bc76ac;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0.4em #ff96324d,
+    inset 0 0 0.8em #ff96323d;
+}
+.workshop .ws-orbit > div::before,
+.workshop .ws-orbit > div::after {
+  content: '';
+  inset: 7%;
+  width: 86%;
+  height: 86%;
+  border-color: #ffd48871;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.workshop .ws-orbit > div::after {
+  transform: rotate(0);
+}
+.workshop .ws-orbit .gear-icon {
+  position: relative;
+  font-size: 2.07em;
+  filter: drop-shadow(0 0.13em 0.06em #1e112c);
+  animation: ws-hover 2.8s ease-in-out infinite alternate;
+}
+.workshop .ws-rank {
+  font:
+    700 1.48em/1.22 Consolas,
+    monospace;
+  color: #fff1d0;
+}
+.workshop .ws-rank b,
+.workshop .ws-chance b {
+  color: #ffca75;
+}
+.workshop .ws-next {
+  min-height: 2.95em;
+  padding: 0.18em 0.52em;
+  font-size: 0.94em;
+  background: #15112196;
+}
+.workshop .ws-chance {
+  color: #d3c5ce;
+  font-size: 0.955em;
+}
+.workshop .ws-chance strong {
+  color: #fff5d9;
+  font-size: 1.17em;
+}
+.workshop .ws-progress {
+  display: flex;
+  height: 0.54em;
+  min-height: 0.54em;
+  background: #3d3346;
+}
+.workshop .ws-progress i {
+  background: linear-gradient(#a9ebda, #55b9ad);
+}
+.workshop .ws-progress b {
+  background: #ffc577;
+}
+.workshop .ws-cost {
+  justify-content: center;
+}
+.workshop .ws-anvil button {
+  min-height: 2.5em;
+  font-size: 1.12em;
+}
+.workshop .ws-settings {
+  grid-template-columns: 39fr 61fr;
+  padding: 2em 4.5em;
+  gap: 1.45em;
+}
+.workshop .ws-settings .ws-pane {
+  padding: 1.38em;
+  gap: 0.9em;
+}
+.workshop .ws-settings .ws-title {
+  margin-bottom: 0.35em;
+  padding-bottom: 0.6em;
+  border-bottom: 1px solid var(--ws-line);
+}
+.workshop .ws-settings small + .ws-title {
+  margin-top: 1em;
+}
+.workshop .ws-settings .ws-danger {
+  align-self: flex-end;
+  box-shadow: none;
+  margin-top: auto;
+  font-size: 0.96em;
+}
+.workshop .ws-settings small,
+.workshop .ws-settings p {
+  line-height: 1.74;
+  color: #c1b4ce;
+}
+.workshop .ws-modal {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  background: #0b071cc4;
+}
+.workshop .ws-modal > div {
+  min-width: min(26em, 92%);
+  max-width: 91%;
+  padding: 1.56em 1.8em;
+  line-height: 1.86;
+  background: linear-gradient(135deg, #35283e, #20192d);
+  border: 1px solid #c79365;
+  color: #f2e3e2;
+  box-shadow:
+    0 0 0 0.21em #141024,
+    0 0 0 0.29em #645061,
+    0 0.84em 2.8em #0d081acc;
+}
+.workshop .ws-modal strong {
+  color: var(--ws-gold);
+  display: block;
+  font-size: 1.21em;
+  margin-bottom: 0.74em;
+}
+.workshop .ws-modal p {
+  margin-top: 0.5em;
+}
+.workshop .ws-modal .ws-row {
+  margin-top: 1.1em;
+  gap: 0.85em;
+}
+.workshop .ws-message {
+  pointer-events: none;
+  position: absolute;
+  padding: 0.68em 1.4em;
+  z-index: 22;
+  left: 50%;
+  top: 16%;
+  transform: translateX(-50%);
+  color: #ffe1a1;
+  background: #151020f2;
+  border: 1px solid #93614d;
+  box-shadow: 0 0.35em 0.8em #0f061dbc;
+  animation: ws-notice 1.9s both;
+}
+.workshop .ws-heating {
+  pointer-events: none;
+}
+.workshop .ws-heating .ws-orbit i {
+  position: absolute;
+  width: 2.9em;
+  height: 1.46em;
+  top: 10%;
+  left: 62%;
+  border: 0.18em solid #45232d;
+  background: linear-gradient(90deg, #e9b55f 0 20%, #743d32 20% 80%, #e9b55f 80%);
+  transform: rotate(40deg);
+  transform-origin: 50% 140%;
+  animation: ws-hammer 0.208s ease-in 3;
+}
+.workshop .ws-heating .ws-orbit i::after {
+  content: '';
+  position: absolute;
+  background: #bb683c;
+  width: 0.58em;
+  height: 2em;
+  top: 100%;
+  left: 40%;
+}
+.workshop .ws-charging .ws-orbit i {
+  display: none;
+}
+.workshop .ws-charging .ws-orbit .gear-icon {
+  animation: ws-charge 0.069s alternate infinite;
+  filter: brightness(1.7) drop-shadow(0 0 0.58em #ff9);
+}
+.workshop .ws-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  animation: ws-flash 0.35s ease-out both;
+  color: #fff0a7;
+}
+.workshop .ws-fx > strong {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  font-size: 1.86em;
+  font-weight: 900;
+  white-space: nowrap;
+  color: inherit;
+  text-align: center;
+  text-shadow:
+    0 0 0.15em #5d3213,
+    0 0.13em 0.07em #241328,
+    0 0 0.98em #23121f;
+  animation: ws-outcome 1.42s both;
+}
+.workshop .ws-fx > strong small {
+  display: block;
+  font-size: 0.58em;
+  color: #ffd083;
+}
+.workshop .ws-fx > div {
+  position: absolute;
+  top: 34%;
+  left: 55%;
+  width: 0;
+  height: 0;
+}
+.workshop .ws-fx > div::before {
+  position: absolute;
+  content: '';
+  height: 36em;
+  width: 3.6em;
+  left: -1.8em;
+  bottom: -3em;
+  transform-origin: bottom;
+  background: linear-gradient(90deg, transparent, #fdb859a2, #ffeeb3, #fdb859a2, transparent);
+  animation: ws-column 0.61s ease-out both;
+}
+.workshop .ws-great > div::before,
+.workshop .ws-perfect > div::before {
+  width: 8em;
+  left: -4em;
+}
+.workshop .ws-perfect > div::after {
+  content: '';
+  position: absolute;
+  width: 12.5em;
+  height: 12.5em;
+  left: -6.25em;
+  top: -6.25em;
+  border-radius: 50%;
+  border: 0.16em solid #ffdc87;
+  box-shadow:
+    0 0 0.8em #ffcd6b,
+    inset 0 0 1.2em #ffb536;
+  animation: ws-halo 2s ease-out both;
+}
+.workshop .ws-fx > div > i:not(.ws-gem) {
+  position: absolute;
+  width: 0.43em;
+  height: 0.34em;
+  background: currentColor;
+  box-shadow: 0 0 0.55em currentColor;
+  animation: ws-spark 0.74s var(--wait) ease-out both;
+}
+.workshop .ws-fail {
+  color: #cac4d2;
+  animation-name: ws-dim;
+}
+.workshop .ws-fail > div::before,
+.workshop .ws-salvage > div::before {
+  display: none;
+}
+.workshop .ws-fail > div > i {
+  width: 0.72em;
+  height: 0.6em;
+  clip-path: polygon(0 80%, 60% 10%, 100% 100%);
+}
+.workshop .ws-salvage > div {
+  left: 50%;
+  top: 54%;
+  color: #ff8b43;
+}
+.workshop .ws-salvage .gear-icon {
+  position: absolute;
+  font-size: 2.1em;
+  animation: ws-burn 0.47s both;
+}
+.workshop .ws-salvage .ws-gem {
+  position: absolute;
+  animation: ws-fly 0.68s 0.32s both;
+}
+.workshop .ws-salvage .ws-gem:nth-of-type(2) {
+  animation-delay: 0.39s;
+}
+.workshop .ws-salvage .ws-gem:nth-of-type(3) {
+  animation-delay: 0.46s;
+}
+.workshop .ws-salvage .ws-gem:nth-of-type(4) {
+  animation-delay: 0.53s;
+}
+.workshop .ws-salvage .ws-gem:nth-of-type(5) {
+  animation-delay: 0.6s;
+}
+@keyframes ws-up {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-1.5em);
+    opacity: 0;
+  }
+}
+@keyframes ws-hover {
+  from {
+    transform: translateY(-2%);
+  }
+  to {
+    transform: translateY(4%);
+  }
+}
+@keyframes ws-notice {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  9%,
+  83% {
+    opacity: 1;
+  }
+}
+@keyframes ws-hammer {
+  0% {
+    transform: translate(0.7em, -1em) rotate(68deg);
+  }
+  80% {
+    transform: translate(-0.8em, 1em) rotate(-20deg);
+  }
+}
+@keyframes ws-charge {
+  from {
+    transform: translate(-0.09em, 0.07em);
+  }
+  to {
+    transform: translate(0.09em, -0.04em);
+  }
+}
+@keyframes ws-flash {
+  0% {
+    background: #ffde8699;
+  }
+  100% {
+    background: transparent;
+  }
+}
+@keyframes ws-dim {
+  0% {
+    background: #0a061974;
+  }
+  100% {
+    background: transparent;
+  }
+}
+@keyframes ws-outcome {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 10%) scale(0.85);
+  }
+  13% {
+    opacity: 1;
+    transform: translate(-50%, -15%) scale(1.14);
+  }
+  25%,
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -10%) scale(1);
+  }
+}
+@keyframes ws-spark {
+  0% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--sx), var(--sy)) rotate(190deg) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes ws-column {
+  0% {
+    transform: scale(0.35, 0.02);
+  }
+  25% {
+    transform: scale(1.5, 1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1, 1);
+    opacity: 0;
+  }
+}
+@keyframes ws-halo {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  12%,
+  82% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes ws-burn {
+  0% {
+    transform: translate(-50%, -3em);
+  }
+  100% {
+    transform: translate(-50%, 0) scale(0.3);
+    opacity: 0;
+  }
+}
+@keyframes ws-fly {
+  from {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(37cqw, -48cqh) rotate(405deg);
+  }
+}
+@container workshop (max-width:790px) {
+  .workshop .ws-panel {
+    inset: 0.35em;
+    grid-template-rows: 3em minmax(0, 1fr);
+  }
+  .workshop .ws-top {
+    padding: 0 0.66em;
+    gap: 0.67em;
+  }
+  .workshop .ws-tabs button {
+    padding: 0 0.65em;
+  }
+  .workshop .ws-body {
+    gap: 0.38em;
+    padding: 0.48em;
+  }
+  .workshop .ws-pane {
+    padding: 0.58em;
+    gap: 0.45em;
+  }
+  .workshop .ws-stats {
+    gap: 0.2em 0.58em;
+  }
+  .workshop .ws-settings {
+    padding: 0.78em;
+  }
+}
+@container workshop (max-width:665px) {
+  .workshop .ws-body,
+  .workshop .ws-forging {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 100% auto;
+  }
+  .workshop .ws-bag {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .workshop .ws-inspect {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .workshop .ws-profile,
+  .workshop .ws-forging .ws-inspect {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .workshop .ws-profile .ws-worn {
+    display: flex;
+    justify-content: flex-start;
+  }
+  .workshop .ws-profile .ws-worn > * {
+    max-width: 4em;
+  }
+  .workshop .ws-forging .ws-anvil {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .workshop .ws-pending {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .workshop .ws-pending .ws-grid {
+    max-height: 12em;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .workshop .ws-funds {
+    gap: 0.63em;
+    font-size: 1em;
+  }
+  .workshop .ws-tabs button {
+    font-size: 1.01em;
+    padding: 0 0.47em;
+  }
+  .workshop .ws-sets {
+    font-size: 0.94em;
+  }
+  .workshop .ws-plans {
+    flex-wrap: wrap;
+  }
+  .workshop .ws-plans button {
+    padding: 0.32em 0.46em;
+  }
+  .workshop .ws-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@container workshop (max-width:510px) {
+  .workshop .ws-top {
+    overflow: auto;
+    gap: 0.58em;
+  }
+  .workshop .ws-tabs {
+    gap: 0;
+  }
+  .workshop .ws-top .ws-funds {
+    display: none;
+  }
+  .workshop .ws-close {
+    flex: none;
+  }
+  .workshop .ws-body,
+  .workshop .ws-settings {
+    display: flex;
+    flex-direction: column;
+  }
+  .workshop .ws-pane {
+    flex: none;
+    overflow: visible;
+  }
+  .workshop .ws-bag {
+    order: -1;
+  }
+  .workshop .ws-inspect,
+  .workshop .ws-forging .ws-anvil {
+    order: 0;
+  }
+  .workshop .ws-profile {
+    order: 1;
+  }
+  .workshop .ws-grid {
+    min-height: 10.8em;
+    max-height: 14em;
+  }
+  .workshop .ws-modal > div {
+    padding: 0.7em;
+    line-height: 1.42;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workshop .ws-orbit .gear-icon,
+  .workshop .ws-fx > div,
+  .workshop .ws-heating .ws-orbit i {
+    animation: none;
+  }
+  .workshop .ws-fx,
+  .workshop .ws-fx.ws-fail {
+    animation: none;
+  }
+  .workshop .ws-fx > div {
+    display: none;
+  }
+}
